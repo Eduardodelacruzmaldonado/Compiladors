@@ -1,0 +1,29 @@
+# Documentación: Calculador de Conjuntos Primero y Siguiente
+
+## Descripción del Proyecto
+Este programa permite calcular los conjuntos Primero (First) y Siguiente (Follow) de una gramática libre de contexto proporcionada por el usuario. El programa cumple con los requisitos de validación de recursión por la izquierda y detección de símbolos no terminales no definidos.
+
+## Características
+1. **Interfaz Interactiva**: Permite ingresar múltiples producciones y gramáticas en una misma sesión.
+2. **Validaciones**:
+    - **Recursión por la Izquierda**: Detecta si una regla comienza con el mismo símbolo no terminal (ej. E -> E + T).
+    - **Símbolos No Definidos**: Verifica que cada símbolo No Terminal utilizado en el lado derecho de una producción tenga su propia definición en el lado izquierdo.
+3. **Soporte para Símbolo Vacío**: Reconoce 'EPS' y 'null' como representaciones del símbolo vacío.
+4. **Bucle de Estabilidad**: El cálculo de los conjuntos se repite iterativamente hasta que no se detecten cambios, garantizando resultados precisos incluso para gramáticas complejas.
+
+## Formato de Entrada
+Las producciones deben seguir el formato:
+`Variable -> Produccion1 | Produccion2`
+
+Ejemplo:
+`E -> T E_prime`
+`E_prime -> + T E_prime | EPS`
+
+## Instrucciones de Uso
+1. Ejecutar el script `primero_siguiente.py` o leer `codigo_fuente.txt`.
+2. Ingresar las reglas de la gramática una por una.
+3. Escribir 'FIN' para procesar la gramática.
+4. El programa mostrará una tabla con los conjuntos calculados.
+
+## Desarrollo del Código
+El programa utiliza un enfoque basado en diccionarios para representar la gramática. El cálculo de los conjuntos `Primero` sigue las reglas estándar de compiladores, propagando terminales y el símbolo vacío según corresponda. El cálculo de `Siguiente` utiliza los conjuntos `Primero` previamente calculados y maneja el símbolo de fin de cadena `$`.
